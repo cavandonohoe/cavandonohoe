@@ -60,8 +60,8 @@ anything I take on. The fastest way to reach me is
 
 | Project | What it is | Stack |
 |---|---|---|
-| [**cavandonohoe.github.io**](https://github.com/cavandonohoe/cavandonohoe.github.io) | Personal site built from R Markdown, rebuilt by GitHub Actions on every push. Scheduled workflows refresh datasets from public sources (Zillow, IMDb, S&P 500, box-office); lint, typo, link, accessibility, and Lighthouse checks run on every PR. | R Markdown · GitHub Pages · GitHub Actions |
-| [**rent-vs-buy**](https://github.com/cavandonohoe/rent-vs-buy) | Interactive Shiny app comparing buying vs. renting + investing, with amortization, breakeven sweeps, and equity over time. Deployed to shinyapps.io. | R · Shiny · plotly |
+| [**cavandonohoe.github.io**](https://github.com/cavandonohoe/cavandonohoe.github.io) | Personal site built from R Markdown, rebuilt by GitHub Actions on every push. Scheduled workflows refresh datasets from public sources (Zillow, IMDb, S&P 500, box-office); lint, typo, link, accessibility, and Lighthouse checks run on every PR. Also hosts a seven-lesson Learn R course and an SDTM-with-R walkthrough. | R Markdown · GitHub Pages · GitHub Actions |
+| [**rent-vs-buy**](https://github.com/cavandonohoe/rent-vs-buy) | Interactive Shiny app comparing buying vs. renting + investing, with amortization, breakeven sweeps, and equity over time. Deployed to Posit Connect Cloud with R tests in CI. | R · Shiny · plotly |
 | [**confederate_statues**](https://github.com/cavandonohoe/confederate_statues) | Web-scraping pipeline that builds a dated timeline of Confederate-monument installations from Wikipedia, plus a small REST API that serves the cleaned dataset. | R · `rvest` · `ggplot2` · Python · FastAPI · Postgres |
 
 ## How I work
@@ -83,15 +83,19 @@ data), but the patterns transfer:
   `renv`; breaking changes go through code review and changelogs.
 - **CI/CD.** Every public repo I own runs CI. The [website
   repo](https://github.com/cavandonohoe/cavandonohoe.github.io/tree/main/.github/workflows)
-  is the clearest example: 20+ GitHub Actions workflows covering
+  is the clearest example: 50+ GitHub Actions workflows covering
   `lintr`, typo checks, link checks, accessibility (`pa11y`),
   Lighthouse, Dependabot, scheduled data refreshes, and pages deploys.
 - **Reproducibility.** Pinned dependency versions, deterministic builds,
   documented inputs and outputs. If a chart is on my site, the code and
   the data refresh that produced it are in the repo.
-- **Beyond R.** Side projects in TypeScript / Next.js / Supabase
-  (pairwise rankers, scheduling apps) and Python (microdata
-  reconstructions). Most are private; happy to walk through code.
+- **Beyond R.** Side projects in Python (a RAG document-chat app on
+  FastAPI + pgvector, microdata reconstructions), TypeScript / Next.js /
+  Supabase (pairwise rankers, scheduling apps), and multi-agent LLM
+  experiments, like an agent research desk scored on a
+  [live scoreboard](https://cavandonohoe.github.io/rental_desk.html)
+  ([write-up](https://cavandonohoe.github.io/agent_experiments.html)).
+  Most are private; happy to walk through code.
 
 ## Tech stack
 
@@ -100,8 +104,8 @@ data), but the patterns transfer:
 **R ecosystem.** tidyverse · `gt` · `ggplot2` · `shiny` · `roxygen2` ·
 `testthat` · `pkgdown` · `renv` · `rmarkdown` / Quarto
 
-**Data & cloud.** PostgreSQL · AWS S3 · Supabase · Posit Connect ·
-shinyapps.io · Vercel · GitHub Pages
+**Data & cloud.** PostgreSQL / pgvector · AWS S3 · Supabase ·
+Posit Connect / Connect Cloud · Vercel · GitHub Pages
 
-**Tooling.** Git / GitHub · GitHub Actions · GitLab CI · Docker ·
+**Tooling.** Git / GitHub · GitHub Actions · GitLab CI · Docker · FastAPI ·
 pre-commit · `lintr`
