@@ -54,6 +54,18 @@ anything I take on. The fastest way to reach me is
 | [**rent-vs-buy**](https://github.com/cavandonohoe/rent-vs-buy) | Interactive Shiny app comparing buying vs. renting + investing, with amortization, breakeven sweeps, and equity over time. Deployed to Posit Connect Cloud with R tests in CI. | R · Shiny · plotly |
 | [**confederate_statues**](https://github.com/cavandonohoe/confederate_statues) | Web-scraping pipeline that builds a dated timeline of Confederate-monument installations from Wikipedia, plus a small REST API that serves the cleaned dataset. | R · `rvest` · `ggplot2` · Python · FastAPI · Postgres |
 
+## Commit SHA mosaic
+
+Every square is one commit I've made to any of my public repos. A
+commit's SHA is a hex string, and its first six characters happen to be
+a valid color, so each commit gets painted its own color. Years run
+newest first, so the size of each block shows how much I committed that
+year. Bot commits and automated deploys are left out. A
+[daily workflow](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/commit-mosaic.yml)
+in the website repo redraws it.
+
+<img src="https://raw.githubusercontent.com/cavandonohoe/cavandonohoe.github.io/main/images/readme/commit-mosaic.svg" alt="Commit SHA mosaic: one square per commit across my public repos, colored by the first six hex characters of its SHA and grouped by year." />
+
 ## How I work
 
 The clinical reporting work I do professionally is private (regulated
