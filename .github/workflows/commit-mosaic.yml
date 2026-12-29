@@ -1,0 +1,45 @@
+name: Refresh commit SHA mosaic
+on:
+  schedule:
+    - cron: '23 16 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_commit_mosaic.py
+      - .github/workflows/commit-mosaic.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  mosaic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Draw mosaic from commits across public repos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/build_commit_mosaic.py
+          --repository-override "$GITHUB_REPOSITORY=$GITHUB_WORKSPACE"
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- images/commit-mosaic.svg; then
+            echo "No mosaic changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/commit-mosaic.svg
+          git commit -m "Refresh commit SHA mosaic"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

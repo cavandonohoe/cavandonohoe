@@ -61,10 +61,9 @@ commit's SHA is a hex string, and its first six characters happen to be
 a valid color, so each commit gets painted its own color. Years run
 newest first, so the size of each block shows how much I committed that
 year. Bot commits and automated deploys are left out. A
-[daily workflow](https://github.com/cavandonohoe/cavandonohoe.github.io/blob/main/.github/workflows/commit-mosaic.yml)
-in the website repo redraws it.
+[daily workflow](.github/workflows/commit-mosaic.yml) redraws it.
 
-<img src="https://raw.githubusercontent.com/cavandonohoe/cavandonohoe.github.io/main/images/readme/commit-mosaic.svg" alt="Commit SHA mosaic: one square per commit across my public repos, colored by the first six hex characters of its SHA and grouped by year." />
+<img src="images/commit-mosaic.svg" alt="Commit SHA mosaic: one square per commit across my public repos, colored by the first six hex characters of its SHA and grouped by year." />
 
 ## How I work
 
