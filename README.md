@@ -1,6 +1,4 @@
 
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-
 # Cavan Donohoe
 
 [![Website](https://img.shields.io/badge/site-cavandonohoe.github.io-1f6feb?logo=github)](https://cavandonohoe.github.io/)
@@ -12,7 +10,7 @@ work](https://img.shields.io/badge/open%20to-help%20%26%20freelance%20R%2Fstats%
 ## About me
 
 I’m a data scientist and statistical programmer. I’ve been writing R
-day-to-day since 2019 (7+ years), mostly building R packages, data
+day-to-day since 2019, mostly building R packages, data
 pipelines, and validated reporting for clinical research.
 Reproducibility, code review, and audit-readiness are the baseline for
 everything I ship.
